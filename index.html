@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALIYS | Premium Movie Recommendations</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <span class="logo-accent">K</span>ALIYS
+                </a>
+                <div class="search-container">
+                    <i class="fa-solid fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search for movies, TV shows...">
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#trending">Trending</a>
+                    <a href="#discover">Discover</a>
+                    
+                    <!-- Auth Section -->
+                    <div id="authContainer">
+                        <button class="btn-primary" id="loginBtn">Sign In</button>
+                        <!-- Logged In Profile (Hidden by default) -->
+                        <div class="user-profile" id="userProfile" style="display: none;">
+                            <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="Profile" class="avatar" id="userAvatar">
+                            <span class="user-name" id="userNameDisplay">User</span>
+                            <button class="btn-icon" id="logoutBtn" title="Log Out"><i class="fa-solid fa-sign-out-alt"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <main>
+            <section class="hero" id="hero">
+                <div class="hero-backdrop" id="heroBackdrop"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="badge">#1 Trending Today</span>
+                    <h1 class="hero-title" id="heroTitle">Loading...</h1>
+                    <div class="hero-meta" id="heroMeta">
+                        <span class="rating"><i class="fa-solid fa-star"></i> -</span>
+                        <span class="year">-</span>
+                        <span class="genre">-</span>
+                    </div>
+                    <p class="hero-overview" id="heroOverview">Fetching the best movies just for you...</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-large">
+                            <i class="fa-solid fa-play"></i> Watch Trailer
+                        </button>
+                        <button class="btn-secondary btn-large">
+                            <i class="fa-solid fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trending Row -->
+            <section class="movie-section" id="trending">
+                <div class="section-header">
+                    <h2 id="trendingHeader">Trending Now</h2>
+                    <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="movie-grid" id="trendingGrid">
+                    <!-- Movie cards rendered via JS -->
+                </div>
+            </section>
+
+            <!-- Recommended Row -->
+            <section class="movie-section" id="discover">
+                <div class="section-header">
+                    <h2 id="discoverHeader">Recommended For You</h2>
+                    <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="movie-grid" id="recommendedGrid">
+                    <!-- Movie cards rendered via JS -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-accent">K</span>ALIYS
+                </div>
+                <p>Premium movie recommendations powered by TMDB.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MOCK GOOGLE LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3>Sign in to <span class="logo-accent">K</span>ALIYS</h3>
+                <p>Unlock personalized recommendations and watchlists.</p>
+            </div>
+            
+            <div class="oauth-buttons" id="oauthButtons">
+                <button class="btn-google" id="googleSignInBtn">
+                    <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google Logo">
+                    Continue with Google
+                </button>
+                <button class="btn-secondary mock-oauth" disabled>
+                    <i class="fa-brands fa-apple"></i> Continue with Apple
+                </button>
+                <div class="divider"><span>or sign in with email</span></div>
+                <input type="email" placeholder="Email Address" class="auth-input">
+                <button class="btn-primary w-100">Continue</button>
+            </div>
+
+            <!-- Loading Spinner State (Hidden by default) -->
+            <div class="loading-state" id="authLoadingState" style="display: none;">
+                <div class="spinner"></div>
+                <p>Authenticating securely...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <!-- Add TMDB Notice to let user know they need to update the key if missing -->
+    <script>
+        window.TMDB_API_KEY = "47c0c135570cc0cc500bfa1270233118"; // <--- REPLACE THIS
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
